@@ -1,0 +1,57 @@
+{
+  "name": "n8n-nodes-roofmanager",
+  "version": "0.1.0",
+  "description": "Roof Manager for n8n: order roof measurement reports, read measurements and material take-offs, and keep customers, leads and jobs in sync. Trigger workflows when a report is delivered.",
+  "keywords": [
+    "n8n-community-node-package",
+    "n8n",
+    "roof manager",
+    "roofing",
+    "roof measurement",
+    "roof report",
+    "crm"
+  ],
+  "license": "MIT",
+  "homepage": "https://www.roofmanager.ca/ai-connector",
+  "author": {
+    "name": "Roof Manager",
+    "email": "support@roofmanager.ca"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ethan8585g/n8n-nodes-roofmanager.git"
+  },
+  "scripts": {
+    "build": "n8n-node build",
+    "build:watch": "tsc --watch",
+    "dev": "n8n-node dev",
+    "lint": "n8n-node lint",
+    "lint:fix": "n8n-node lint --fix",
+    "release": "n8n-node release",
+    "prepublishOnly": "n8n-node prerelease"
+  },
+  "files": [
+    "dist"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "strict": true,
+    "credentials": [
+      "dist/credentials/RoofManagerApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/RoofManager/RoofManager.node.js",
+      "dist/nodes/RoofManagerTrigger/RoofManagerTrigger.node.js"
+    ]
+  },
+  "devDependencies": {
+    "@n8n/node-cli": "*",
+    "eslint": "9.32.0",
+    "prettier": "3.6.2",
+    "release-it": "^19.0.4",
+    "typescript": "5.9.2"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  }
+}

@@ -1,0 +1,29 @@
+name: Publish to npm
+
+# n8n accepts verified community nodes only when they are published from GitHub Actions
+# with a provenance statement (from 2026-05-01). Publish by creating a GitHub release
+# (tag v<version>, matching package.json), or run this workflow by hand.
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+      - run: npm install
+      - run: npm run lint
+      - run: npm run build
+      - run: npm publish --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

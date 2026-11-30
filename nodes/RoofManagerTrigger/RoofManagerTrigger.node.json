@@ -1,0 +1,10 @@
+{
+	"node": "n8n-nodes-roofmanager.roofManagerTrigger",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Productivity", "Sales"],
+	"resources": {
+		"credentialDocumentation": [{ "url": "https://www.roofmanager.ca/ai-connector" }],
+		"primaryDocumentation": [{ "url": "https://github.com/ethan8585g/n8n-nodes-roofmanager#readme" }]
+	}
+}
