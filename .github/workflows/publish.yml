@@ -3,6 +3,9 @@ name: Publish to npm
 # n8n accepts verified community nodes only when they are published from GitHub Actions
 # with a provenance statement (from 2026-05-01). Publish by creating a GitHub release
 # (tag v<version>, matching package.json), or run this workflow by hand.
+# Auth = npm trusted publishing (GitHub OIDC, no token): configured on npmjs.com under
+# the package's Settings -> Trusted Publisher (repo ethan8585g/n8n-nodes-roofmanager,
+# workflow publish.yml). Needs npm >= 11.5.1, hence the npm upgrade step.
 on:
   release:
     types: [published]
@@ -21,10 +24,10 @@ jobs:
         with:
           node-version: 22
           registry-url: https://registry.npmjs.org
+      - run: npm install -g npm@latest
       - run: npm install
       - run: npm run lint
       - run: npm run build
       - run: npm publish --provenance --access public
         env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
           RELEASE_MODE: "true"
